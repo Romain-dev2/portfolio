@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romain Messager – Portfolio</title>
+<meta name="description" content="Portfolio de Romain Messager, étudiant en BUT Informatique, développement Python, web et IA.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="intro" aria-hidden="true"><p>Romain Messager</p><span>Portfolio, exploration en cours</span></div>
+<header class="nav">
+  <a href="#accueil" class="brand">Romain Messager</a>
+  <nav>
+    <a href="#profil">Profil</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a>
+    <a href="#competences">Compétences</a><a href="#soft-skills">Soft skills</a><a href="#autres">Autres</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="music-btn" aria-pressed="false">♪ Ambiance</button>
+    <button type="button" id="motion-btn" aria-pressed="true">Animations : activées</button>
+  </div>
+  <audio id="ambient" loop preload="none" src="audio/ambiance.mp3"></audio>
+</header>
+
+<main>
+<section id="accueil" class="hero">
+  <div class="hero-text">
+    <h1>Romain<br>Messager</h1>
+    <p class="role">Étudiant en BUT Informatique, je développe en Python, sur le web et en intelligence artificielle.</p>
+    <p class="seek">Je cherche un stage de 3 à 6 mois à partir de mars 2027.</p>
+    <p class="actions"><a class="btn" href="#projets">Voir mes projets</a><a class="btn ghost" href="CV_Romain_Messager.pdf" download>Télécharger mon CV</a></p>
+  </div>
+  <img class="photo" src="images/photo.png" alt="Portrait de Romain Messager">
+  <div class="keys-wrap">
+    <div class="piano-bar">
+      <p class="keys-hint">Piano jouable : souris ou doigt (plus bas sur la touche = plus fort), clavier de l’ordinateur, ou clavier MIDI branché (Chrome, Edge).</p>
+      <div class="piano-ctl">
+        <button type="button" id="oct-" aria-label="Octave plus grave">−</button>
+        <span id="octlab">Clavier ordinateur : Do4</span>
+        <button type="button" id="oct+" aria-label="Octave plus aiguë">+</button>
+        <button type="button" id="names" aria-pressed="false">Noms des notes</button>
+        <button type="button" id="sus" aria-pressed="false">Pédale (Espace)</button>
+        <button type="button" id="play-mel" aria-pressed="false">▶ Jouer la mélodie</button>
+        <button type="button" id="replay-mel">↻ Rejouer</button>
+        <button type="button" id="pl-btn" aria-expanded="false" aria-controls="playlist">♫ Playlist</button>
+        <select id="piece" hidden aria-hidden="true"><option value="orig">Mélodie originale</option><option value="bach">Bach, Prélude en do (domaine public)</option><option value="ode">Beethoven, Ode à la joie (domaine public)</option><option value="elise">Beethoven, Pour Élise (domaine public)</option><option value="canon">Pachelbel, Canon en ré (domaine public)</option><option value="camp">Feu de camp stellaire (dans l’esprit d’Outer Wilds, original)</option><option value="neon">Néons sous la pluie (dans l’esprit de Stray, original)</option><option value="spring">Printemps retrouvé (dans l’esprit de Neva, original)</option><option value="deathdoor">Corbeau en cavale (dans l’esprit de Death’s Door, original)</option><option value="hades">Sortie des Enfers (dans l’esprit de Hades, original)</option><option value="celeste">Sommet de la montagne (dans l’esprit de Celeste, original)</option><option value="rivages">Rivages (original, ambiance spatiale)</option></select>
+      </div>
+    </div>
+    <ul id="playlist" hidden></ul>
+    <div class="piano-scroll"><div class="piano" id="piano" role="group" aria-label="Piano de Do3 à Do6"></div></div>
+    <p class="piano-help" id="midistat">Touches du clavier : rangée du milieu (Q S D F G H J K L M en AZERTY) pour les blanches, rangée du dessus (Z E T Y U O P) pour les noires.</p>
+  </div>
+</section>
+
+<section id="profil" class="block">
+  <h2>Qui suis-je ?</h2>
+  <div class="prose">
+    <p>Je m’appelle Romain, j’ai 20 ans et je suis en 3ᵉ année de BUT Informatique à l’IUT de Vélizy (parcours « Réalisation d’applications »). J’aime transformer une idée en application qui fonctionne, du modèle de données jusqu’à l’interface.</p>
+    <p>Mon stage de deuxième année au LISV m’a fait entraîner des réseaux de neurones à composer du jazz, puis construire la plateforme web qui permet de les écouter en direct. Il a été noté 17/20, meilleure note de la promotion.</p>
+    <p>Je vise aujourd’hui un stage de développement où je pourrai livrer du code utile, apprendre vite et travailler en équipe.</p>
+  </div>
+</section>
+
+<section id="parcours" class="block">
+  <h2>Parcours</h2>
+  <div class="cols">
+    <div>
+      <h3>Expérience</h3>
+      <ol class="timeline">
+        <li><time>13 avril – 12 juin 2026</time><strong>Stagiaire en IA, LISV (IUT de Vélizy)</strong>
+          <p>Génération de jazz : architectures de deep learning progressives (LSTM puis Transformer) entraînées sur 1500 fichiers MIDI, plateforme web de démonstration avec génération audio en direct, rapport et soutenance devant jury (17/20).</p></li>
+        <li><time>Juillet 2025</time><strong>Préparateur de commandes, Lenôtre (Maurepas)</strong>
+          <p>Travail autonome en environnement à fortes contraintes.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Formation</h3>
+      <ol class="timeline">
+        <li><time>2024 – 2027</time><strong>BUT Informatique, IUT de Vélizy (UVSQ)</strong>
+          <p>Parcours « Réalisation d’applications » : développement, bases de données, projets d’équipe (SAÉ).</p></li>
+        <li><time>2021 – 2024</time><strong>Lycée des 7 Mares, Maurepas</strong>
+          <p>Baccalauréat général, spécialités NSI et Mathématiques.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="projets" class="block wide">
+  <h2>Projets</h2>
+  <p class="prose-p">Faites défiler les projets de gauche à droite (flèches, glissement ou clavier).</p>
+  <div class="carousel">
+    <button class="arrow" id="prev" aria-label="Projet précédent">‹</button>
+    <div class="track" id="track" tabindex="0" aria-label="Projets"></div>
+    <button class="arrow" id="next" aria-label="Projet suivant">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section id="competences" class="block">
+  <h2>Compétences informatiques</h2>
+  <dl class="skills">
+    <div><dt>Langages</dt><dd><span>Python</span><span>Java</span><span>JavaScript</span><span>PHP</span><span>HTML / CSS</span></dd></div>
+    <div><dt>Frameworks et bibliothèques</dt><dd><span>Flask</span><span>SQLAlchemy</span><span>JavaFX</span></dd></div>
+    <div><dt>Bases de données</dt><dd><span>SQL</span><span>SQLite</span><span>MongoDB</span></dd></div>
+    <div><dt>Outils et tests</dt><dd><span>Git / GitHub</span><span>JUnit</span><span>unittest</span></dd></div>
+    <div><dt>Intelligence artificielle</dt><dd><span>LSTM</span><span>Transformer</span></dd></div>
+    <div><dt>Langues</dt><dd><span>Français, natif</span><span>Anglais, B1</span><span>Espagnol, A2</span></dd></div>
+  </dl>
+</section>
+
+<section id="soft-skills" class="block">
+  <h2>Soft skills</h2>
+  <ul class="soft">
+    <li><h3>Autonomie</h3><p>Mon stage au LISV m’a demandé de mener seul la conception, l’entraînement des modèles et la plateforme web.</p></li>
+    <li><h3>Travail en équipe</h3><p>Casino, Vines et la ferme de calcul sont des projets de groupe, avec Git pour se répartir et relire le travail.</p></li>
+    <li><h3>Rigueur</h3><p>Tests unitaires sur Archilog, rapport écrit et soutenance préparés pour le stage.</p></li>
+    <li><h3>Communication</h3><p>Présentation orale devant jury et exposés de groupe : expliquer un sujet technique clairement.</p></li>
+    <li><h3>Curiosité</h3><p>J’apprends en construisant : de l’IA musicale à un bot qui joue à un jeu vidéo.</p></li>
+  </ul>
+</section>
+
+<section id="autres" class="block">
+  <h2>Autres</h2>
+  <div class="prose">
+    <p><strong>Tennis de table.</strong> Un sport où l’on lit le jeu de l’autre et où l’on se corrige vite.</p>
+    <p><strong>Voyages.</strong> Découvrir d’autres façons de vivre et de communiquer, en anglais ou en espagnol quand je peux.</p>
+    <p><strong>Jeu vidéo et programmation.</strong> Deux passions qui se rejoignent dans mes projets personnels.</p>
+    <p><strong>Divers.</strong> Permis B, PSC1 (2025).</p>
+  </div>
+</section>
+
+<section id="contact" class="block">
+  <h2>Contact</h2>
+  <p class="prose-p">Un stage, une question, un projet : écrivez-moi.</p>
+  <p class="contact">
+    <a class="btn" href="mailto:romain.messager49@gmail.com">romain.messager49@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/romain-messager-62b986399/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/Romain-dev2" target="_blank" rel="noopener">GitHub</a>
+  </p>
+</section>
+</main>
+<footer>© 2026 Romain Messager – Projet Personnel et Professionnel, BUT Informatique 3</footer>
+<script src="script.js"></script>
+<script src="space.js"></script>
+<script src="music.js"></script>
+</body>
+</html>
