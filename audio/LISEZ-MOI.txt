@@ -1,0 +1,3 @@
+Déposez ici les extraits audio du projet jazz, en MP3, avec ces noms exacts :
+jazz-niveau1.mp3, jazz-niveau2.mp3, jazz-niveau3.mp3, jazz-suno.mp3
+Pour changer les titres ou le nombre de niveaux, modifiez la liste "audio" dans script.js.

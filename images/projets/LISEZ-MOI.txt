@@ -1,0 +1,3 @@
+Déposez ici une capture par projet, en PNG, avec ces noms exacts :
+jazz.png, casino.png, archilog.png, sae-bu2.png, voyage.png, bomberman.png
+(format conseillé : 1200 x 800 px). Tant qu'une image est absente, un visuel de remplacement s'affiche.
