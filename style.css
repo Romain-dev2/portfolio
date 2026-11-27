@@ -286,3 +286,14 @@ body.menu-open #stop-fab{display:none!important}
   .gate{flex-direction:column;width:min(320px,100%)}
   .gate button{min-height:52px;font-size:1.05rem}
 }
+
+/* Correctif portable : le clavier (760 px) élargissait toute la page, qui se réduisait pour tenir à l'écran */
+html,body{max-width:100%}
+body{overflow-x:clip}
+main,.hero>*,.keys-wrap,.piano-bar,.piano-scroll,.cols>*,.soft>*,.skills>*{min-width:0}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .piano-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cols,.soft{grid-template-columns:minmax(0,1fr)}
+  .photo{width:min(190px,55vw)}
+}
