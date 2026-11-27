@@ -2,13 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
 <title>Romain Messager – Portfolio</title>
 <meta name="description" content="Portfolio de Romain Messager, étudiant en BUT Informatique, développement Python, web et IA.">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <canvas id="space" aria-hidden="true"></canvas>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Entrée du portfolio"><p>Romain Messager</p><span>Portfolio, exploration en cours</span><div class="gate"><button type="button" id="enter-music">♪ Entrer avec la musique</button><button type="button" id="enter-quiet">Entrer sans le son</button></div></div>
 <header class="nav">
@@ -21,15 +23,15 @@
     <div class="amb">
       <button type="button" id="music-btn" aria-expanded="false" aria-controls="amb-panel">♪ Musiques ▾</button>
       <div id="amb-panel" hidden>
-        <p class="amb-title">Choisis un morceau</p>
+        <div class="amb-head"><p class="amb-title">Choisis un morceau</p><button type="button" id="amb-close" class="amb-close" aria-label="Fermer le menu">✕</button></div>
         <ul id="playlist"></ul>
       </div>
     </div>
-    <button type="button" id="motion-btn" aria-pressed="true">Animations : activées</button>
+    <button type="button" id="motion-btn" aria-label="Animations du fond" aria-pressed="true">Animations : activées</button>
   </div>
 </header>
 
-<main>
+<main id="contenu">
 <section id="accueil" class="hero">
   <div class="hero-text">
     <h1>Romain<br>Messager</h1>
@@ -40,21 +42,22 @@
   <img class="photo" src="images/photo.png" alt="Portrait de Romain Messager">
   <div class="keys-wrap">
     <div class="piano-bar">
-      <p class="keys-hint">Piano jouable : souris ou doigt (plus bas sur la touche = plus fort), clavier de l’ordinateur, ou clavier MIDI branché (Chrome, Edge : bouton « Clavier MIDI »).</p>
+      <p class="keys-hint">Piano jouable : souris ou doigt (plus bas sur la touche = plus fort)<span class="desk">, clavier de l’ordinateur, ou clavier MIDI branché (Chrome, Edge : bouton « Clavier MIDI »)</span>.</p>
       <div class="piano-ctl">
-        <button type="button" id="oct-" aria-label="Octave plus grave">−</button>
-        <span id="octlab">Clavier ordinateur : Do4</span>
-        <button type="button" id="oct+" aria-label="Octave plus aiguë">+</button>
+        <button type="button" id="oct-" class="desk" aria-label="Octave plus grave">−</button>
+        <span id="octlab" class="desk">Clavier ordinateur : Do4</span>
+        <button type="button" id="oct+" class="desk" aria-label="Octave plus aiguë">+</button>
         <button type="button" id="names" aria-pressed="false">Noms des notes</button>
-        <button type="button" id="sus" aria-pressed="false">Pédale (Espace)</button>
+        <button type="button" id="sus" aria-pressed="false">Pédale <span class="desk">(Espace)</span></button>
         <button type="button" id="play-mel" aria-pressed="false">▶ Jouer la mélodie</button>
         <button type="button" id="replay-mel">↻ Rejouer</button>
-        <button type="button" id="midi-btn">🎹 Clavier MIDI</button>
+        <button type="button" id="midi-btn" class="desk">🎹 Clavier MIDI</button>
         <select id="piece" hidden aria-hidden="true"><option value="ultime">★ Outer Wilds, version ultime (sifflée + piano, original)</option><option value="satie">Gymnopédie n°1 (Satie, domaine public, arrangement simplifié)</option><option value="moon">Sonate au clair de lune (Beethoven, domaine public, arrangement simplifié)</option><option value="canon">Canon en ré (Pachelbel, domaine public, arrangement simplifié)</option><option value="horizons">Horizons (cinématique, montée en puissance, original)</option><option value="nuit">Nuit de code (lo-fi, ré dorien, original)</option><option value="orig1">Mélodie originale v1 (piano, ré mineur)</option><option value="bach">Bach, Prélude en do (domaine public)</option><option value="elise">Beethoven, Pour Élise (domaine public)</option><option value="neon">Néons sous la pluie (dans l’esprit de Stray, original)</option><option value="deathdoor">Corbeau en cavale (dans l’esprit de Death’s Door, original)</option><option value="hades">Sortie des Enfers v2 (dans l’esprit de Hades, original)</option><option value="hades1">Sortie des Enfers v1 (dans l’esprit de Hades, original)</option><option value="celeste">Sommet de la montagne (dans l’esprit de Celeste, original)</option><option value="tunic">Ruines et renards (ambiance, dans l’esprit de TUNIC, original)</option><option value="portal">Salle de test (ambiance, dans l’esprit de Portal, original)</option><option value="resist">Mémoire partagée (ambiance, dans l’esprit de 1000xRESIST, original)</option><option value="forager">Cueillette sur l’île (ambiance, dans l’esprit de Forager, original)</option></select>
       </div>
     </div>
+    <p class="piano-swipe">↔ Fais glisser le clavier pour voir toutes les notes</p>
     <div class="piano-scroll"><div class="piano" id="piano" role="group" aria-label="Piano de Do3 à Do6"></div></div>
-    <p class="piano-help" id="midistat">Touches du clavier : rangée du milieu (Q S D F G H J K L M en AZERTY) pour les blanches, rangée du dessus (Z E T Y U O P) pour les noires.</p>
+    <p class="piano-help desk" id="midistat">Touches du clavier : rangée du milieu (Q S D F G H J K L M en AZERTY) pour les blanches, rangée du dessus (Z E T Y U O P) pour les noires.</p>
   </div>
 </section>
 
@@ -146,6 +149,7 @@
 </section>
 </main>
 <footer>© 2026 Romain Messager – Projet Personnel et Professionnel, BUT Informatique 3</footer>
+<button type="button" id="stop-fab" aria-label="Arrêter la musique">■ Arrêter la musique</button>
 <script src="script.js"></script>
 <script src="space.js"></script>
 <script src="music.js"></script>

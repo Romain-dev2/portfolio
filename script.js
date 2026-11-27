@@ -467,3 +467,18 @@
     if (e.target.tagName === "AUDIO") { var m = document.createElement("em"); m.textContent = "extrait bientôt disponible"; e.target.replaceWith(m); }
   }, true);
 })();
+
+// Portable : la barre de liens se masque en descendant (réapparaît en remontant), clavier du piano centré
+(function () {
+  var h = document.querySelector(".nav"), last = scrollY, busy = false;
+  addEventListener("scroll", function () {
+    if (busy) return; busy = true;
+    requestAnimationFrame(function () {
+      var y = scrollY;
+      if (Math.abs(y - last) > 8) { h.classList.toggle("hide-links", y > last && y > 140); last = y; }
+      busy = false;
+    });
+  }, { passive: true });
+  var ps = document.querySelector(".piano-scroll");
+  if (ps && ps.scrollWidth > ps.clientWidth) ps.scrollLeft = (ps.scrollWidth - ps.clientWidth) / 2;
+})();

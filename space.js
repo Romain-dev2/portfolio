@@ -4,7 +4,8 @@
   var btn = document.getElementById("motion-btn");
   var on = true, stars = [], W, H, raf = 0, t0 = performance.now(), span, lively = false, TAU = 6.2832;
   root.classList.add("js");
-  try { on = localStorage.getItem("motion") !== "off"; } catch (e) {}   // activées par défaut ; ton choix est mémorisé
+  on = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);   // respecte le réglage « réduire les animations » du système
+  try { var sv = localStorage.getItem("motion"); if (sv) on = sv !== "off"; } catch (e) {}   // ton choix est mémorisé
   document.addEventListener("melody:state", function (e) { lively = e.detail; });   // le feu s'anime quand le piano joue
 
   function size() {
