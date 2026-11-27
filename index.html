@@ -6,10 +6,11 @@
 <title>Romain Messager – Portfolio</title>
 <meta name="description" content="Portfolio de Romain Messager, étudiant en BUT Informatique, développement Python, web et IA.">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <canvas id="space" aria-hidden="true"></canvas>
-<div id="intro" aria-hidden="true"><p>Romain Messager</p><span>Portfolio, exploration en cours</span></div>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Entrée du portfolio"><p>Romain Messager</p><span>Portfolio, exploration en cours</span><div class="gate"><button type="button" id="enter-music">♪ Entrer avec la musique</button><button type="button" id="enter-quiet">Entrer sans le son</button></div></div>
 <header class="nav">
   <a href="#accueil" class="brand">Romain Messager</a>
   <nav>
@@ -17,7 +18,14 @@
     <a href="#competences">Compétences</a><a href="#soft-skills">Soft skills</a><a href="#autres">Autres</a><a href="#contact">Contact</a>
   </nav>
   <div class="tools">
-    <button type="button" id="music-btn" aria-pressed="false">♪ Ambiance</button>
+    <div class="amb">
+      <button type="button" id="music-btn" aria-expanded="false" aria-controls="amb-panel">♪ Ambiance ▾</button>
+      <div id="amb-panel" hidden>
+        <button type="button" id="amb-toggle" aria-pressed="false">Ambiance sonore : off</button>
+        <p class="amb-title">Partitions du piano</p>
+        <ul id="playlist"></ul>
+      </div>
+    </div>
     <button type="button" id="motion-btn" aria-pressed="true">Animations : activées</button>
   </div>
   <audio id="ambient" loop preload="none" src="audio/ambiance.mp3"></audio>
@@ -34,7 +42,7 @@
   <img class="photo" src="images/photo.png" alt="Portrait de Romain Messager">
   <div class="keys-wrap">
     <div class="piano-bar">
-      <p class="keys-hint">Piano jouable : souris ou doigt (plus bas sur la touche = plus fort), clavier de l’ordinateur, ou clavier MIDI branché (Chrome, Edge).</p>
+      <p class="keys-hint">Piano jouable : souris ou doigt (plus bas sur la touche = plus fort), clavier de l’ordinateur, ou clavier MIDI branché (Chrome, Edge : bouton « Clavier MIDI »).</p>
       <div class="piano-ctl">
         <button type="button" id="oct-" aria-label="Octave plus grave">−</button>
         <span id="octlab">Clavier ordinateur : Do4</span>
@@ -43,11 +51,10 @@
         <button type="button" id="sus" aria-pressed="false">Pédale (Espace)</button>
         <button type="button" id="play-mel" aria-pressed="false">▶ Jouer la mélodie</button>
         <button type="button" id="replay-mel">↻ Rejouer</button>
-        <button type="button" id="pl-btn" aria-expanded="false" aria-controls="playlist">♫ Playlist</button>
-        <select id="piece" hidden aria-hidden="true"><option value="orig">Mélodie originale</option><option value="bach">Bach, Prélude en do (domaine public)</option><option value="ode">Beethoven, Ode à la joie (domaine public)</option><option value="elise">Beethoven, Pour Élise (domaine public)</option><option value="canon">Pachelbel, Canon en ré (domaine public)</option><option value="camp">Feu de camp stellaire (dans l’esprit d’Outer Wilds, original)</option><option value="neon">Néons sous la pluie (dans l’esprit de Stray, original)</option><option value="spring">Printemps retrouvé (dans l’esprit de Neva, original)</option><option value="deathdoor">Corbeau en cavale (dans l’esprit de Death’s Door, original)</option><option value="hades">Sortie des Enfers (dans l’esprit de Hades, original)</option><option value="celeste">Sommet de la montagne (dans l’esprit de Celeste, original)</option><option value="rivages">Rivages (original, ambiance spatiale)</option></select>
+        <button type="button" id="midi-btn">🎹 Clavier MIDI</button>
+        <select id="piece" hidden aria-hidden="true"><option value="ultime">★ Outer Wilds, version ultime (sifflée + piano, original)</option><option value="orig">Mélodie originale v2 (sifflée, dans l’esprit d’Outer Wilds)</option><option value="orig1">Mélodie originale v1 (piano, ré mineur)</option><option value="bach">Bach, Prélude en do (domaine public)</option><option value="elise">Beethoven, Pour Élise (domaine public)</option><option value="canon">Pachelbel, Canon en ré (domaine public)</option><option value="neon">Néons sous la pluie (dans l’esprit de Stray, original)</option><option value="spring">Printemps retrouvé (dans l’esprit de Neva, original)</option><option value="deathdoor">Corbeau en cavale (dans l’esprit de Death’s Door, original)</option><option value="hades">Sortie des Enfers v2 (dans l’esprit de Hades, original)</option><option value="hades1">Sortie des Enfers v1 (dans l’esprit de Hades, original)</option><option value="celeste">Sommet de la montagne (dans l’esprit de Celeste, original)</option></select>
       </div>
     </div>
-    <ul id="playlist" hidden></ul>
     <div class="piano-scroll"><div class="piano" id="piano" role="group" aria-label="Piano de Do3 à Do6"></div></div>
     <p class="piano-help" id="midistat">Touches du clavier : rangée du milieu (Q S D F G H J K L M en AZERTY) pour les blanches, rangée du dessus (Z E T Y U O P) pour les noires.</p>
   </div>

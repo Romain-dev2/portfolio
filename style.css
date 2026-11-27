@@ -155,17 +155,17 @@ body.music-on .keys-wrap{box-shadow:0 0 50px rgba(240,162,74,.18),0 12px 40px rg
 #replay-mel{margin-left:.2rem}
 
 /* arrivée et révélation des sections */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;gap:.8rem;text-align:center;background:#070d18;animation:introOut 1.2s ease 2.4s forwards}
+#intro{position:fixed;inset:0;z-index:100;display:none;place-content:center;justify-items:center;gap:.8rem;text-align:center;background:#070d18;transition:opacity .9s ease}
+.js #intro{display:grid}
+#intro.bye{opacity:0;pointer-events:none}
 #intro p{margin:0;font:700 clamp(2rem,7vw,4rem) var(--serif);letter-spacing:.04em;animation:introIn 1.6s ease both}
 #intro span{color:var(--brass);letter-spacing:.2em;font-size:.85rem;animation:introIn 1.6s ease .6s both}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .js .reveal.in{opacity:1;transform:none}
-.no-motion #intro{display:none}
 .no-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .no-motion .reveal{opacity:1!important;transform:none!important}
-@media(prefers-reduced-motion:reduce){#intro{display:none}}
 
 /* Texte réservé aux lecteurs d'écran */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -181,3 +181,17 @@ body.music-on .keys-wrap{box-shadow:0 0 50px rgba(240,162,74,.18),0 12px 40px rg
 #playlist button.cur::before{content:"♪ "}
 /* les touches s'enfoncent légèrement quand elles jouent */
 .wk.on{transform:translateY(2px)}
+/* Menu Ambiance : ambiance sonore + choix des partitions du piano */
+.amb{position:relative}
+#music-btn.act{background:var(--brass);color:#1a1410;border-color:var(--brass)}
+#amb-panel{position:absolute;right:0;top:calc(100% + .6rem);z-index:20;width:min(320px,86vw);padding:.8rem;background:rgba(10,18,28,.96);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+#amb-panel[hidden]{display:none}
+#amb-panel #amb-toggle{width:100%;text-align:left;border-radius:8px}
+.amb-title{margin:.9rem 0 .4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+#amb-panel #playlist{grid-template-columns:1fr;margin:0;max-height:min(55vh,360px);overflow:auto;background:none;border:0;padding:0}
+
+/* Écran d'entrée : un clic lance la musique (les navigateurs interdisent le son sans geste) */
+.gate{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem;animation:introIn 1.6s ease 1.2s both}
+.gate button{font:inherit;padding:.7rem 1.4rem;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--muted)}
+.gate button:hover{border-color:var(--brass);color:var(--text)}
+.gate #enter-music{background:var(--brass);color:#1a1410;border-color:var(--brass);font-weight:600}
