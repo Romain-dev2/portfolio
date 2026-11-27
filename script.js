@@ -142,16 +142,11 @@
     var mel = F.concat([[69,3],[60,1],[64,1],[69,1],[71,3],[64,1],[68,1],[71,1],[72,3]], F, [[69,3],[60,1],[64,1],[69,1],[71,3],[64,1],[72,1],[71,1],[69,4]]);
     var lh = [[0,8],[57,1],[64,1],[69,1],[0,3],[52,1],[56,1],[59,1],[0,3],[57,1],[64,1],[69,1],[0,8],[57,1],[64,1],[69,1],[0,3],[52,1],[56,1],[59,1],[0,3],[57,4]];
     PIECES.elise = done(seq(170, mel, 0.6).concat(seq(170, lh, 0.36), pedalEv(170, [0, 8, 14, 20, 23, 31, 37, 43])));
-    var D = [50,57,62,66], Aa = [52,57,61,64], Bb = [54,59,62,66], Fs = [54,57,61,66], G = [55,59,62,67];
-    var can = [[78,2],[76,2],[74,2],[73,2],[71,2],[69,2],[71,2],[73,2],[74,2],[73,2],[71,2],[69,2],[67,2],[66,2],[67,2],[69,2],[74,4]];
-    PIECES.canon = done(seq(600, can, 0.62).concat(arp(600, [D, Aa, Bb, Fs, G, D, G, Aa, D])));
   })();
   // compositions originales « dans l'esprit » de jeux (aucune mélodie de leurs bandes originales)
   (function () {
     var Dm = [50,57,62,65], Bb = [53,58,62,65], F = [53,57,60,65], C2 = [48,55,64,67];
     PIECES.neon = done(seq(700, [[69,1.5],[72,.5],[74,2],[72,1],[70,1],[69,2],[69,1.5],[72,.5],[77,2],[76,2],[72,1],[67,1],[74,1],[77,1],[81,2],[79,1],[77,1],[74,2],[76,2],[72,2],[74,4]], 0.6).concat(arp(700, [Dm, Bb, F, C2, Dm, Bb, C2, Dm])));
-    var Cc = [48,55,60,64], Am = [57,60,64,69], Ff = [53,57,60,65], Gg = [55,59,62,67];
-    PIECES.spring = done(seq(720, [[76,2],[79,1],[76,1],[81,2],[79,1],[76,1],[77,2],[76,1],[72,1],[74,2],[71,2],[72,1],[76,1],[79,2],[81,2],[77,2],[79,2],[74,2],[76,4]], 0.58).concat(arp(720, [Cc, Am, Ff, Gg, Cc, Ff, Gg, Cc])));
   })();
   // trois autres compositions originales « dans l'esprit » de jeux
   (function () {
@@ -179,7 +174,6 @@
     var A1 = [[79,1.5],[83,.5],[86,2],[85,1],[81,1],[78,2],[79,1],[83,1],[88,1.5],[86,.5],[84,2],[79,1],[76,1],[79,1.5],[83,.5],[86,1],[88,1],[90,2],[86,1],[81,1],[84,1],[83,1],[81,1],[79,1],[79,3],[0,1]];
     var B1 = [[83,2],[88,1],[86,1],[84,1.5],[88,.5],[91,2],[86,1],[91,1],[88,1],[86,1],[85,2],[81,2],[83,1],[86,1],[88,2],[91,1.5],[88,.5],[84,2],[86,1],[85,1],[81,1],[78,1],[79,4]];
     var ch = [G,D,Em,C,G,D,C,G, Em,C,G,D,Em,C,D,G, G,D,Em,C,G,D,C,G];
-    PIECES.orig = done(seq(740, A1.concat(B1, A1), 0.55, true).concat(arp(740, ch), seq(740, ch.map(function (c) { return [c[0] - 12, 4]; }), 0.34)));
 
     // ★ Version ultime (≈ 2 min 50) : feu de camp, thème sifflé, tension du compte à rebours, apogée, retour, l'Œil
     var B = 750, bar = 4 * B, T = [];
@@ -220,6 +214,127 @@
     var hc = [Dm,Dm,Bb,A,Dm,Dm,Gm,A], hb = [F,Cc,Bb,A,F,Cc,A,Dm];
     PIECES.hades = done(seq(430, H1.concat(H2, H1, [[74,4]]), 0.68).concat(drive(430, hc.concat(hb, hc, [Dm]))));
   })();
+  // ambiances « dans l'esprit de » TUNIC, Portal, 1000xRESIST et Forager (compositions originales, aucune mélodie de leurs bandes originales)
+  (function () {
+    function N(B, t, n, v, d) { return [[t * B, 2, n, v], [(t + d) * B, 0, n]]; }
+    function rep(a, n) { var r = []; while (n--) r = r.concat(a); return r; }
+    function bars(B, cs, f) { return [].concat.apply([], cs.map(function (c, b) { return f(c, b * 4, B); })); }
+    function down(m) { return m.map(function (n) { return [n[0] ? n[0] - 12 : 0, n[1]]; }); }
+    var B, cs, c2, mel;
+
+    // TUNIC : ruines mystérieuses, mode lydien en ré, arpèges scintillants
+    B = 800; cs = [[50,57,61,66],[52,56,59,64],[47,54,57,62],[50,57,61,66],[52,56,59,64],[45,57,61,64],[47,54,57,62],[52,56,59,64]]; c2 = cs.concat(cs);
+    mel = [[78,2],[81,1],[85,1],[83,1.5],[80,.5],[76,2],[74,1],[78,1],[81,2],[85,2],[81,1],[78,1],[80,1.5],[83,.5],[88,2],[85,1],[81,1],[76,1],[81,1],[78,2],[74,1],[78,1],[80,3],[0,1]];
+    PIECES.tunic = done(seq(B, rep(mel, 2), 0.55).concat(arp(B, c2), seq(B, c2.map(function (c) { return [c[0] - 12, 4]; }), 0.3)));
+
+    // Portal : salle de test froide, pulsation mécanique, notes rares
+    B = 900; cs = [[45,57,64,71],[41,57,60,64],[38,57,60,65],[40,56,59,62]];
+    mel = [[81,3],[0,1],[77,2],[76,1],[0,1],[74,1],[77,1],[81,2],[80,2],[83,1],[0,1],[81,1],[84,1],[88,2],[84,2],[81,1],[77,1],[77,1],[74,1],[69,2],[80,4]];
+    PIECES.portal = done([[0, 1, 0]].concat(seq(B, rep(mel, 2), 0.5), bars(B, cs.concat(cs, cs, cs), function (c, t, B) {
+      var e = [], k; for (k = 0; k < 4; k++) e = e.concat(N(B, t + k, k % 2 ? c[0] + 7 : c[0], k ? 0.26 : 0.4, 0.45));
+      c.slice(1).forEach(function (n) { e = e.concat(N(B, t, n, 0.16, 3.9)); }); return e; })));
+
+    // 1000xRESIST : mélancolie lente, accords qui s'élèvent, coussin tenu à la pédale
+    B = 1000; cs = [[42,54,57,61],[50,57,62,66],[45,57,61,64],[40,56,59,64],[42,54,57,61],[50,57,62,66],[47,54,59,62],[49,56,61,65]]; c2 = cs.concat(cs);
+    mel = [[85,2],[81,1],[78,1],[86,2],[85,1],[81,1],[88,2],[85,1],[81,1],[88,1],[85,1],[83,2],[90,2],[88,1],[85,1],[86,1],[85,1],[81,2],[83,2],[86,1],[85,1],[85,1.5],[89,.5],[92,2]];
+    PIECES.resist = done(seq(B, rep(mel, 2), 0.5).concat(bars(B, c2, function (c, t, B) {
+      var e = [[t * B - 1, 1]]; [0, 2, 3, 2].forEach(function (p, k) { e = e.concat(N(B, t + k, c[p], k ? 0.26 : 0.36, 1.6)); });
+      c.slice(1).forEach(function (n) { e = e.concat(N(B, t, n + 12, 0.14, 3.95)); }); return e; })));
+
+    // Forager : île paisible, pentatonique, rebond « oom-pah » joyeux
+    B = 520; cs = [[48,55,60,64],[43,55,59,62],[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62],[41,57,60,65],[48,55,60,64]];
+    mel = [[76,.5],[79,.5],[84,1],[79,.5],[76,.5],[72,1],[74,.5],[79,.5],[83,1],[79,.5],[74,.5],[71,1],[76,.5],[81,.5],[84,1],[81,.5],[76,.5],[72,1],[77,.5],[81,.5],[84,1],[81,.5],[77,.5],[72,1],
+           [79,.5],[84,.5],[88,1],[86,.5],[84,.5],[79,1],[79,.5],[83,.5],[86,1],[83,.5],[79,.5],[74,1],[81,1],[84,1],[81,.5],[77,.5],[76,1],[76,.5],[79,.5],[84,1],[88,2]];
+    PIECES.forager = done([[0, 1, 0]].concat(seq(B, rep(mel, 3), 0.6), seq(B, [[0, 64]].concat(down(mel)), 0.45), bars(B, cs.concat(cs, cs), function (c, t, B) {
+      var e = N(B, t, c[0], 0.42, 1.8).concat(N(B, t + 2, c[0] + 7, 0.36, 1.6));
+      [1, 3].forEach(function (k) { c.slice(1).forEach(function (n) { e = e.concat(N(B, t + k, n, 0.26, 0.35)); }); }); return e; })));
+  })();
+  // 5 nouveaux morceaux : Satie, Beethoven, Pachelbel (domaine public, arrangements simplifiés) + 2 compositions originales
+  (function () {
+    function rep(a, n) { var r = []; while (n--) r = r.concat(a); return r; }
+    function sh(e, t) { return e.map(function (x) { return [x[0] + t].concat(x.slice(1)); }); }
+    function vol(e, k) { return e.map(function (x) { return x[1] === 2 ? [x[0], 2, x[2], x[3] * k, x[4]] : x; }); }
+    function dn(m) { return m.map(function (n) { return [n[0] ? n[0] - 12 : 0, n[1]]; }); }
+    function hit(B, t, n, v, d) { return [[t * B, 2, n, v], [(t + d) * B, 0, n]]; }
+
+    // Satie, Gymnopédie n°1 (1888) : balancement sol / ré, mélodie lente et suspendue
+    PIECES.satie = (function () {
+      var B = 850, e = [], G = [59, 62, 66, 69], D = [57, 62, 66];
+      for (var bar = 0; bar < 16; bar++) {
+        var t = bar * 3, ch = bar % 2 ? D : G, lo = bar % 2 ? 38 : 43;
+        e.push([t * B - 1, 1]);
+        e = e.concat(hit(B, t, lo, 0.42, 2.9));
+        ch.forEach(function (n) { e = e.concat(hit(B, t + 1, n, 0.28, 1.9)); });
+      }
+      var mel = [[0, 12], [78, 3], [81, 2], [79, 1], [78, 2], [73, 1], [71, 2], [73, 1], [74, 3], [69, 2], [71, 1], [73, 2], [78, 1], [76, 2], [74, 1], [73, 2], [71, 1], [69, 3], [74, 6]];
+      return done(e.concat(seq(B, mel, 0.55)));
+    })();
+
+    // Beethoven, Sonate « Clair de lune », 1er mouvement (1801) : triolets en do dièse mineur, chant au-dessus
+    PIECES.moon = (function () {
+      var T = 340, e = [], tri = [56, 61, 64], P = [[37, tri], [37, tri], [35, tri], [33, [57, 61, 64]], [30, [57, 61, 66]], [32, [56, 60, 63]], [37, tri], [37, tri], [35, tri], [33, [57, 61, 64]], [32, [56, 60, 63]], [37, tri]];
+      P.forEach(function (p, b) {
+        var t0 = b * 12;
+        e.push([t0 * T - 1, 1]);
+        e = e.concat(hit(T, t0, p[0], 0.5, 11), hit(T, t0, p[0] + 12, 0.4, 11));
+        for (var i = 0; i < 12; i++) e = e.concat(hit(T, t0 + i, p[1][i % 3], i % 3 ? 0.27 : 0.33, 3));
+      });
+      var mel = [[0, 24], [68, 9], [66, 3], [64, 6], [68, 6], [73, 9], [71, 3], [68, 6], [71, 6], [73, 12], [68, 9], [66, 3], [71, 6], [68, 6], [69, 6], [64, 6], [71, 6], [68, 6], [68, 12]];
+      return done(e.concat(seq(T, mel, 0.6)));
+    })();
+
+    // Pachelbel, Canon en ré (vers 1680) : la basse tourne, les voix s'empilent et s'accélèrent
+    PIECES.canon = (function () {
+      var B = 620, e = [], k, ts = [];
+      var bs = [[50, 2], [45, 2], [47, 2], [42, 2], [43, 2], [38, 2], [43, 2], [45, 2]];
+      var v1 = [[78, 2], [76, 2], [74, 2], [73, 2], [71, 2], [69, 2], [71, 2], [73, 2]];
+      var v2 = [[78, 1], [74, 1], [76, 1], [73, 1], [74, 1], [71, 1], [73, 1], [69, 1], [71, 1], [67, 1], [69, 1], [66, 1], [71, 1], [67, 1], [73, 1], [69, 1]];
+      var v3 = [];
+      [[74, 78, 81, 78], [73, 76, 81, 76], [74, 78, 83, 78], [73, 78, 81, 78], [74, 79, 83, 79], [74, 78, 81, 78], [74, 79, 83, 79], [73, 76, 81, 76]].forEach(function (c) { c.forEach(function (n) { v3.push([n, 0.5]); }); });
+      function at(r, m, v) { return seq(B, [[0, 16 * r]].concat(m), v); }
+      e = e.concat(seq(B, rep(bs, 7), 0.48), at(1, v1, 0.5), at(2, v1, 0.42), at(2, v2, 0.45), at(3, v2, 0.4), at(3, v3, 0.4), at(4, v1, 0.55), at(4, v3, 0.42), at(5, v1, 0.5), at(5, v2, 0.45), at(5, v3, 0.4), at(6, v1, 0.45));
+      for (k = 0; k < 56; k++) ts.push(k * 2);
+      e = e.concat(pedalEv(B, ts));
+      [38, 50, 62, 66, 69, 74].forEach(function (n, i) { e.push([112 * B + i * 80, 2, n, 0.5]); e.push([112 * B + 7000, 0, n]); });
+      return done(e);
+    })();
+
+    // Nuit de code (original) : lo-fi en ré dorien, accords qui ponctuent, mélodie rêveuse
+    PIECES.nuit = (function () {
+      var B = 770, e = [], CH = [[38, [53, 57, 60, 64]], [43, [55, 59, 62, 65]], [36, [52, 55, 59, 64]], [45, [55, 60, 64, 69]]];
+      for (var b = 0; b < 17; b++) {
+        var c = CH[b % 4], t = b * 4;
+        e.push([t * B - 1, 1]);
+        e = e.concat(hit(B, t, c[0], 0.5, 1.8), hit(B, t + 2.5, c[0] + 7, 0.34, 0.8));
+        c[1].forEach(function (n) { e = e.concat(hit(B, t, n, 0.2, 1.6), hit(B, t + 1.5, n, 0.17, 0.45), hit(B, t + 3.5, n, 0.15, 0.4)); });
+      }
+      var P1 = [[0, .5], [74, 1], [76, .5], [77, 1.5], [76, .5], [74, 1.5], [72, .5], [71, 1], [0, 1], [72, 1], [76, 1], [79, 1.5], [76, .5], [76, 2], [74, 1], [72, 1]];
+      var P2 = [[0, 1], [81, 1], [79, .5], [77, .5], [74, 1], [74, .5], [77, 1], [79, 1.5], [77, 1], [76, 2], [72, 1], [79, 1], [81, 1.5], [79, .5], [76, 2]];
+      return done(e.concat(seq(B, P1.concat(P2, P1, P2, [[74, 4]]), 0.5)));
+    })();
+
+    // Horizons (original) : arpèges, thème qui s'élève, montée en puissance, apogée, retour au calme
+    PIECES.horizons = (function () {
+      var B = 600, bar = 4 * B, T = [];
+      var C = [48, 55, 60, 64], G = [43, 55, 59, 62], Am = [45, 57, 60, 64], F = [41, 57, 60, 65], pr = [C, G, Am, F];
+      var A = [[76, 1.5], [79, .5], [84, 2], [83, 1], [79, 1], [74, 1], [79, 1], [81, 1.5], [79, .5], [76, 1], [72, 1], [77, 1], [81, 1], [84, 2]];
+      var Bm = [[79, 1], [84, 1], [88, 2], [86, 1.5], [83, .5], [79, 2], [84, 1], [81, 1], [84, 1], [88, 1], [89, 1.5], [88, .5], [84, 2]];
+      function put(r, e) { T = T.concat(sh(e, r * 16 * B)); }
+      function bass(cs, v) { return seq(B, cs.map(function (c) { return [c[0] - 12, 4]; }), v); }
+      function pad(cs, v) { var e = []; cs.forEach(function (c, b) { c.slice(1).forEach(function (n) { e.push([b * bar, 2, n, v]); e.push([(b + 1) * bar - 20, 0, n]); }); }); return e; }
+      function stab(cs, v) { var e = []; cs.forEach(function (c, b) { [0, 2].forEach(function (s) { c.slice(1).forEach(function (n) { e = e.concat(hit(B, b * 4 + s, n + 12, v, 1.5)); }); }); }); return e; }
+      put(0, vol(arp(B, pr), 0.7));
+      put(1, seq(B, A, 0.55).concat(vol(arp(B, pr), 0.7)));
+      put(2, seq(B, Bm, 0.55).concat(arp(B, pr), bass(pr, 0.35)));
+      put(3, seq(B, A, 0.6).concat(seq(B, dn(A), 0.45), arp(B, pr), pad(pr, 0.22), bass(pr, 0.42)));
+      put(4, seq(B, Bm, 0.65).concat(seq(B, dn(Bm), 0.5), arp(B, pr), pad(pr, 0.26), stab(pr, 0.3), bass(pr, 0.5)));
+      put(5, seq(B, A, 0.4).concat(vol(arp(B, pr), 0.6), bass(pr, 0.25)));
+      put(6, seq(B, Bm, 0.7).concat(seq(B, dn(Bm), 0.55), arp(B, pr), pad(pr, 0.28), stab(pr, 0.34), bass(pr, 0.55)));
+      put(7, seq(B, [[81, 2], [84, 2]], 0.5).concat(arp(B, [F])));
+      [36, 48, 55, 60, 64, 72, 76, 84].forEach(function (n, i) { T.push([116 * B + i * 90, 2, n, 0.5]); T.push([116 * B + 7500, 0, n]); });
+      return done(T);
+    })();
+  })();
   var sel = document.getElementById("piece"), wrap = document.querySelector(".keys-wrap");
   sel.onchange = function () { if (playing) mstart(); };
   function mui(p) { playing = p; pb.textContent = p ? "■ Arrêter la mélodie" : "▶ Jouer la mélodie"; pb.setAttribute("aria-pressed", p); pb.classList.toggle("act", p); markList(); document.dispatchEvent(new CustomEvent("melody:state", { detail: p })); }
@@ -244,7 +359,7 @@
       else { mstop(); return; }
     }
   }
-  function mstart(q) { init(); mstop(); ev = PIECES[sel.value] || PIECES.orig; ei = 0; document.dispatchEvent(new Event("melody:start")); mt0 = performance.now(); setPedal(true); mui(true); if (q !== true) showPiano(); run(); tick = setInterval(run, 20); }
+  function mstart(q) { init(); mstop(); ev = PIECES[sel.value] || PIECES.ultime; ei = 0; document.dispatchEvent(new Event("melody:start")); mt0 = performance.now(); setPedal(true); mui(true); if (q !== true) showPiano(); run(); tick = setInterval(run, 20); }
 
   document.addEventListener("melody:launch", function (e) { sel.value = e.detail; mstart(true); });   // lancé par l'écran d'entrée (sans faire défiler la page)
 
@@ -252,8 +367,10 @@
   var pl = document.getElementById("playlist");
   Array.prototype.forEach.call(sel.options, function (o) {
     var li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.dataset.v = o.value; b.textContent = o.textContent;
-    b.onclick = function () { sel.value = o.value; mstart(); };
+    var m = o.textContent.match(/^(.*?)\s*\((.*)\)$/);   // titre + sous-titre sur deux lignes
+    b.type = "button"; b.dataset.v = o.value;
+    b.innerHTML = m ? "<strong>" + m[1] + "</strong><small>" + m[2] + "</small>" : "<strong>" + o.textContent + "</strong>";
+    b.onclick = function () { if (playing && sel.value === o.value) mstop(); else { sel.value = o.value; mstart(); } };   // recliquer sur le morceau en cours l'arrête
     li.appendChild(b); pl.appendChild(li);
   });
   function markList() {

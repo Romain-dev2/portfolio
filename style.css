@@ -186,7 +186,6 @@ body.music-on .keys-wrap{box-shadow:0 0 50px rgba(240,162,74,.18),0 12px 40px rg
 #music-btn.act{background:var(--brass);color:#1a1410;border-color:var(--brass)}
 #amb-panel{position:absolute;right:0;top:calc(100% + .6rem);z-index:20;width:min(320px,86vw);padding:.8rem;background:rgba(10,18,28,.96);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
 #amb-panel[hidden]{display:none}
-#amb-panel #amb-toggle{width:100%;text-align:left;border-radius:8px}
 .amb-title{margin:.9rem 0 .4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
 #amb-panel #playlist{grid-template-columns:1fr;margin:0;max-height:min(55vh,360px);overflow:auto;background:none;border:0;padding:0}
 
@@ -195,3 +194,13 @@ body.music-on .keys-wrap{box-shadow:0 0 50px rgba(240,162,74,.18),0 12px 40px rg
 .gate button{font:inherit;padding:.7rem 1.4rem;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--muted)}
 .gate button:hover{border-color:var(--brass);color:var(--text)}
 .gate #enter-music{background:var(--brass);color:#1a1410;border-color:var(--brass);font-weight:600}
+
+/* Menu Musiques plus lisible */
+#amb-panel{width:min(420px,92vw);padding:.7rem}
+.amb-title{margin:.2rem .3rem .6rem;font-size:.85rem;color:var(--text)}
+#amb-panel #playlist{gap:.4rem;max-height:min(70vh,540px)}
+#playlist button{display:block;padding:.65rem .9rem;font-size:1rem;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px}
+#playlist button:hover{border-color:var(--brass);background:rgba(240,162,74,.1)}
+#playlist button strong{font-weight:600}
+#playlist button small{display:block;margin-top:.15rem;font-size:.78rem;color:var(--muted)}
+#playlist button.cur small{color:#4a3315}
